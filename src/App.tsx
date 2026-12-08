@@ -38,13 +38,9 @@ function App() {
         <p>{review.review4}</p>
         {review.review5.length > 0 && <p>{review.review5}</p>}
         <h2>Playlist of the week</h2>
-        <p>
-          Based on this week's review, we have populated a playlist for you.
-        </p>
+        <p>Based on this week's review, we have populated a playlist for you.</p>
         <p>Enjoy!</p>
-        {review.playlistId && (
-          <SpotifyPlaylist playListId={review.playlistId} darkTheme compact />
-        )}
+        {review.playlistId && <SpotifyPlaylist playListId={review.playlistId} darkTheme compact />}
       </div>
     </div>
   ) : (
