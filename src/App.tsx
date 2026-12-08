@@ -1,5 +1,5 @@
 import "./App.css";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CountryThursday from "./assets/country_thursday.png";
 import { getNumberOfDaysToThursday, getWeekNumber } from "./helpers";
 import { SpotifyPlaylist } from "./SpotifyPlaylist";
@@ -14,22 +14,17 @@ function App() {
     review4: "",
     review5: "",
   });
-  const today = new Date();
+  const [today] = useState(() => new Date());
   const weekNumber = getWeekNumber(today);
-  // import json file based on week number
-  const getJson = useCallback(async () => {
-    const response = await fetch(`./data/${weekNumber}.json`);
-    const data = await response.json();
-    return data;
-  }, [weekNumber]);
   const numberOfDaysToThursday = getNumberOfDaysToThursday(today);
   const isThursday = today.getDay() === 4;
 
+  // load the review json for the current week
   useEffect(() => {
-    getJson().then((data) => {
-      setReview(data);
-    });
-  }, [getJson]);
+    fetch(`./data/${weekNumber}.json`)
+      .then((response) => response.json())
+      .then(setReview);
+  }, [weekNumber]);
 
   return isThursday ? (
     <div className="container">
@@ -43,13 +38,9 @@ function App() {
         <p>{review.review4}</p>
         {review.review5.length > 0 && <p>{review.review5}</p>}
         <h2>Playlist of the week</h2>
-        <p>
-          Based on this week's review, we have populated a playlist for you.
-        </p>
+        <p>Based on this week's review, we have populated a playlist for you.</p>
         <p>Enjoy!</p>
-        {review.playlistId && (
-          <SpotifyPlaylist playListId={review.playlistId} darkTheme compact />
-        )}
+        {review.playlistId && <SpotifyPlaylist playListId={review.playlistId} darkTheme compact />}
       </div>
     </div>
   ) : (

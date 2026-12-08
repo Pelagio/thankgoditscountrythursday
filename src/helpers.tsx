@@ -1,7 +1,5 @@
 export const getWeekNumber = (date: Date) => {
-  const d = new Date(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
-  );
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   const dayNum = d.getUTCDay() || 7;
   d.setUTCDate(d.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
@@ -9,7 +7,6 @@ export const getWeekNumber = (date: Date) => {
 };
 
 export const getNumberOfDaysToThursday = (date: Date) => {
-  const numberOfDaysToThursday =
-    4 - date.getDay() > 0 ? 4 - date.getDay() : 11 - date.getDay();
+  const numberOfDaysToThursday = 4 - date.getDay() > 0 ? 4 - date.getDay() : 11 - date.getDay();
   return numberOfDaysToThursday;
 };
